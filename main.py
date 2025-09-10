@@ -5,8 +5,9 @@ import numpy as np
 st.markdown("<center><h2>🧱 Capacidad de Carga - Método de Terzaghi</h2></center>", unsafe_allow_html=True)
 st.markdown("<center><h3>(Version de Prueba)</h3></center>", unsafe_allow_html=True)
 
-st.markdown("<center><h5>Made by Geotecnia TerraNova</h5></center>", unsafe_allow_html=True)
+st.markdown("<center><h5>Made by Geotecniapps</h5></center>", unsafe_allow_html=True)
 st.warning("⚠️ **Descargo de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotecnico calificado. Siempre consulta a un profesional para el diseño final.")
+st.link_button("Volver a Geotecniapps", url="https://geotecniapps.com/", type='primary')
 
 st.write("Este cálculo es para **zapatas cuadradas** en condiciones drenadas (φ > 0), sin factores de forma, inclinacion, ni profundidad.")
 
