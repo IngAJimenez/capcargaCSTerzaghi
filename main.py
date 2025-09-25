@@ -2,12 +2,14 @@
 import streamlit as st
 import numpy as np
 
-st.markdown("<center><h2>🧱 Capacidad de Carga - Método de Terzaghi</h2></center>", unsafe_allow_html=True)
-st.markdown("<center><h3>(Version de Prueba)</h3></center>", unsafe_allow_html=True)
 
-st.markdown("<center><h5>Made by Geotecniapps</h5></center>", unsafe_allow_html=True)
-st.warning("⚠️ **Descargo de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotecnico calificado. Siempre consulta a un profesional para el diseño final.")
-st.link_button("Volver a Geotecniapps", url="https://geotecniapps.com/", type='primary')
+#titulo y descripción de la app
+st.set_page_config(page_title="GTN | Qa TERZAGHI", page_icon=":material/sort:", layout="centered")
+st.markdown("<center><h2>📊 CALCULADORA DE CAPACIDAD DE CARGA | ECUACIONES DE TERZAGHI </h2></center>", unsafe_allow_html=True)
+st.markdown("<center><h3>Version gratuita </h3></center>", unsafe_allow_html=True)
+st.markdown("<center><h5>Made by Geotecniapps.com</h5></center>", unsafe_allow_html=True)
+
+st.image("anunciate_aqui.gif", use_container_width=True)
 
 st.write("Este cálculo es para **zapatas cuadradas** en condiciones drenadas (φ > 0), sin factores de forma, inclinacion, ni profundidad.")
 
@@ -160,6 +162,16 @@ if submit:
     #Mostrar los valors de capacidad de carga
     st.success(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
     st.info(f"Capacidad de carga admisible (FS=3) **qadm = {qadm:.2f} kPa**")
+
+
+
+
+
+st.warning("⚠️ **Descarga de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotecnico calificado. Siempre consulta a un profesional para el diseño final.")
+
+st.write("Agradecemos a los usuarios su retroalimentación para mejorar esta herramienta. Si tienes sugerencias o encuentras errores, por favor contáctanos a través de nuestras redes sociales o correo electrónico geotecniapps@gmail.com")
+
+st.link_button("Volver a Geotecniapps", url="https://geotecniapps.com/", type='primary', icon=":material/home:")
     
 
     # Mostrar la ecuacion de capacidad de carga de terzagui con los valores insertados
