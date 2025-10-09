@@ -9,7 +9,7 @@ st.markdown("<center><h2>📊 CALCULADORA DE CAPACIDAD DE CARGA | ECUACIONES DE 
 st.markdown("<center><h3>Version gratuita </h3></center>", unsafe_allow_html=True)
 st.markdown("<center><h5>Made by Geotecniapps.com</h5></center>", unsafe_allow_html=True)
 
-st.image("anunciate_aqui.gif", use_container_width=True)
+#st.image("anunciate_aqui.gif", use_container_width=True)
 
 st.write("Este cálculo es para **zapatas cuadradas** en condiciones drenadas (φ > 0), sin factores de forma, inclinacion, ni profundidad.")
 
