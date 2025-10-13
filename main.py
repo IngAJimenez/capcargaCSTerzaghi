@@ -5,7 +5,7 @@ import numpy as np
 st.set_page_config(page_title="GTN | Qa TERZAGHI", page_icon=":material/sort:", layout="centered")
 #st.image("anunciate_aqui.gif", use_container_width=True)
 
-st.warning("⚠️ **Descarga de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotécnico calificado.")}
+st.warning("⚠️ **Descarga de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotécnico calificado.")
 st.write("Esta aplicaicón es para calcular **zapatas cuadradas**, **rectangulares** y **circulares** en condiciones drenadas (φ > 0), sin factores de forma, inclinacion, ni profundidad.")
 st.write("Elige el tipo de cimentación y ajusta los parámetros para el cálculo:")
 
