@@ -23,9 +23,11 @@ with st.form("input_form"):
         st.write("**Geometría de la cimentación**")
         if tipo_cimentacion == "Circular":
             B = st.number_input("Diámetro de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
-        else:
+        elif tipo_cimentacion == "Rectangular":
             B = st.number_input("Ancho de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
             L = st.number_input("Largo de la cimentación **L** (m)", min_value=0.1, value=1.0, step=0.1)
+        else:
+            B = st.number_input("Ancho **B** y largo **L** de la cimentación (m)", min_value=0.1, value=1.0, step=0.1)
         Df = st.number_input("Profundidad de desplante **Df** (m)", min_value=0.1, value=1.0, step=0.1)
 
         st.divider()
@@ -35,8 +37,10 @@ with st.form("input_form"):
         c = st.number_input("Cohesión del suelo **c** (kPa)", min_value=0.0, value=0.0, step=1.0)
         phi = st.number_input("Ángulo de fricción interna **φ** (°)", min_value=0.0, max_value=45.0, value=30.0, step=1.0)
 
-        st.info("Ajusta los parámetros y haz clic en CALCULAR.")
-        submit = st.form_submit_button("CALCULAR", type="primary")
+        st.divider()
+
+        st.write("**Factor de seguridad**")
+        FS = st.number_input("Factor de seguridad **FS**", min_value=1.0, value=3.0, step=0.1)
 
     with col2:
         st.image("capcarga1.png")
@@ -67,6 +71,11 @@ with st.form("input_form"):
         \end{align*}
         """)
         st.caption("Fuente: Terzaghi, K. (1943). *Theoretical Soil Mechanics*, Wiley, New York.")
+
+        st.divider()
+
+        st.info("Ajusta los parámetros y haz clic en CALCULAR.")
+        submit = st.form_submit_button("CALCULAR", type="primary")
 
 # 🔹 Cálculos (al hacer clic en Calcular)
 if submit:
@@ -164,7 +173,6 @@ if submit:
 
     q = gamma * Df
     qu = (factor_formac * c * Nc) + (q * Nq) + (factor_formag * gamma * B * Ny)
-    FS = 3.0
     qadm = qu / FS
 
     st.subheader("📊 Resultados:")
