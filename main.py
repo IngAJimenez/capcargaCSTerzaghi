@@ -14,65 +14,64 @@ tipo_cimentacion = st.selectbox(
     ["Cuadrada", "Rectangular", "Circular"]
 )
 
-with st.form("input_form"):
-    col1, col2 = st.columns(2)
-    with col1:
-        st.write("**Geometría de la cimentación**")
-        if tipo_cimentacion == "Circular":
-            B = st.number_input("Diámetro de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
-        elif tipo_cimentacion == "Rectangular":
-            B = st.number_input("Ancho de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
-            L = st.number_input("Largo de la cimentación **L** (m)", min_value=0.1, value=1.0, step=0.1)
-        else:
-            B = st.number_input("Ancho **B** y largo **L** de la cimentación (m)", min_value=0.1, value=1.0, step=0.1)
-        Df = st.number_input("Profundidad de desplante **Df** (m)", min_value=0.1, value=1.0, step=0.1)
 
-        st.divider()
+col1, col2 = st.columns(2)
+with col1:
+    st.write("**Geometría de la cimentación**")
+    if tipo_cimentacion == "Circular":
+        B = st.number_input("Diámetro de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
+    elif tipo_cimentacion == "Rectangular":
+        B = st.number_input("Ancho de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
+        L = st.number_input("Largo de la cimentación **L** (m)", min_value=0.1, value=1.0, step=0.1)
+    else:
+        B = st.number_input("Ancho **B** y largo **L** de la cimentación (m)", min_value=0.1, value=1.0, step=0.1)
+    Df = st.number_input("Profundidad de desplante **Df** (m)", min_value=0.1, value=1.0, step=0.1)
 
-        st.write("**Datos del suelo**")
-        gamma = st.number_input("Peso volumétrico del suelo **γ** (kN/m³)", min_value=10.0, value=18.0, step=0.1)
-        c = st.number_input("Cohesión del suelo **c** (kPa)", min_value=0.0, value=0.0, step=1.0)
-        phi = st.number_input("Ángulo de fricción interna **φ** (°)", min_value=0.0, max_value=45.0, value=30.0, step=1.0)
+    st.divider()
 
-        st.divider()
+    st.write("**Datos del suelo**")
+    gamma = st.number_input("Peso volumétrico del suelo **γ** (kN/m³)", min_value=10.0, value=18.0, step=0.1)
+    c = st.number_input("Cohesión del suelo **c** (kPa)", min_value=0.0, value=0.0, step=1.0)
+    phi = st.number_input("Ángulo de fricción interna **φ** (°)", min_value=0.0, max_value=45.0, value=30.0, step=1.0)
 
-        st.write("**Factor de seguridad**")
-        FS = st.number_input("Factor de seguridad **FS**", min_value=1.0, value=3.0, step=0.1)
+    st.divider()
 
-    with col2:
-        st.image("capcarga1.png")
+    st.write("**Factor de seguridad**")
+    FS = st.number_input("Factor de seguridad **FS**", min_value=1.0, value=3.0, step=0.1)
 
-        # Cambiar ecuación según tipo de cimentación
-        if tipo_cimentacion == "Cuadrada":
-            st.latex(r"q_u = 1.3cN_c + qN_q + 0.4\gamma B N_\gamma")
-            st.caption("Ecuación para cimentación **cuadrada**.")
-        elif tipo_cimentacion == "Rectangular":
-            st.latex(r"q_u = cN_c + qN_q + \frac{1}{2}\gamma B N_\gamma")
-            st.caption("Ecuación para cimentación **rectangular**.")
-        else:
-            st.latex(r"q_u = 1.3cN_c + qN_q + 0.3\gamma B N_\gamma")
-            st.caption("Ecuación para cimentación **circular**.")
+with col2:
+    st.image("capcarga1.png")
 
-        #Mostrar los factores de capacidad de carga (N) de Terzaghi
-        st.latex(r"""
-        \begin{align*}
+    # Cambiar ecuación según tipo de cimentación
+    if tipo_cimentacion == "Cuadrada":
+        st.latex(r"q_u = 1.3cN_c + qN_q + 0.4\gamma B N_\gamma")
+        st.caption("Ecuación para cimentación **cuadrada**.")
+    elif tipo_cimentacion == "Rectangular":
+        st.latex(r"q_u = cN_c + qN_q + \frac{1}{2}\gamma B N_\gamma")
+        st.caption("Ecuación para cimentación **rectangular**.")
+    else:
+        st.latex(r"q_u = 1.3cN_c + qN_q + 0.3\gamma B N_\gamma")
+        st.caption("Ecuación para cimentación **circular**.")
+
+    #Mostrar los factores de capacidad de carga (N) de Terzaghi
+    st.latex(r"""
+    \begin{align*}
         
-        N_{q} &=\frac{e^{2\left ( 3\pi /4-\phi /2 \right )tan\left ( \phi  \right )}}{2 cos ^{2} \left ( 45 + \frac{\phi }{2} \right )}\\
-                \\
+    N_{q} &=\frac{e^{2\left ( 3\pi /4-\phi /2 \right )tan\left ( \phi  \right )}}{2 cos ^{2} \left ( 45 + \frac{\phi }{2} \right )}\\
+            \\
                 
-        N_c &= \frac{N_q - 1}{\tan \phi} \\
-                \\
+    N_c &= \frac{N_q - 1}{\tan \phi} \\
+            \\
                 
-        N_{\gamma} &=\frac{1}{2}\left ( \frac{K_{p\gamma }}{cos^{2}(\phi' )}-1 \right )*tan(\phi' )\\
+    N_{\gamma} &=\frac{1}{2}\left ( \frac{K_{p\gamma }}{cos^{2}(\phi' )}-1 \right )*tan(\phi' )\\
         
-        \end{align*}
-        """)
-        st.caption("Fuente: Terzaghi, K. (1943). *Theoretical Soil Mechanics*, Wiley, New York.")
+    \end{align*}""")
+    st.caption("Fuente: Terzaghi, K. (1943). *Theoretical Soil Mechanics*, Wiley, New York.")
 
-        st.divider()
+    st.divider()
 
-        st.info("Ajusta los parámetros y haz clic en CALCULAR.")
-        submit = st.form_submit_button("CALCULAR", type="primary")
+    st.info("Ajusta los parámetros y haz clic en CALCULAR.")
+    submit = st.button("CALCULAR", type="primary")
 
 # 🔹 Cálculos (al hacer clic en Calcular)
 if submit:
@@ -180,9 +179,7 @@ if submit:
     st.success(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
     st.info(f"Capacidad de carga admisible (FS=3) **qadm = {qadm:.2f} kPa**")
     
-    st.markdown("<center><h5>Made by Geotecniapps.com</h5></center>", unsafe_allow_html=True)
-    
-
+    st.markdown("<center><h5>Made by GeotecniApps.com</h5></center>", unsafe_allow_html=True)
     # Mostrar la ecuacion de capacidad de carga de terzagui con los valores insertados
 
 
