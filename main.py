@@ -3,12 +3,9 @@ import streamlit as st
 import numpy as np
 
 st.set_page_config(page_title="GTN | Qa TERZAGHI", page_icon=":material/sort:", layout="centered")
-st.markdown("<center><h2>📊 CALCULADORA DE CAPACIDAD DE CARGA | ECUACIONES DE TERZAGHI </h2></center>", unsafe_allow_html=True)
-st.markdown("<center><h3>Versión gratuita</h3></center>", unsafe_allow_html=True)
-st.markdown("<center><h5>Made by Geotecniapps.com</h5></center>", unsafe_allow_html=True)
-
 #st.image("anunciate_aqui.gif", use_container_width=True)
 
+st.warning("⚠️ **Descarga de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotécnico calificado.")}
 st.write("Esta aplicaicón es para calcular **zapatas cuadradas**, **rectangulares** y **circulares** en condiciones drenadas (φ > 0), sin factores de forma, inclinacion, ni profundidad.")
 st.write("Elige el tipo de cimentación y ajusta los parámetros para el cálculo:")
 
@@ -182,9 +179,8 @@ if submit:
     st.write(f"**Nγ =** {Ny:.2f}")
     st.success(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
     st.info(f"Capacidad de carga admisible (FS=3) **qadm = {qadm:.2f} kPa**")
-
-st.warning("⚠️ **Descarga de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotécnico calificado.")
-st.link_button("Volver a Geotecniapps", url="https://geotecniapps.com/", type='primary', icon=":material/home:")
+    
+    st.markdown("<center><h5>Made by Geotecniapps.com</h5></center>", unsafe_allow_html=True)
     
 
     # Mostrar la ecuacion de capacidad de carga de terzagui con los valores insertados
