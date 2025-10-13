@@ -2,50 +2,57 @@
 import streamlit as st
 import numpy as np
 
-
-#titulo y descripción de la app
 st.set_page_config(page_title="GTN | Qa TERZAGHI", page_icon=":material/sort:", layout="centered")
 st.markdown("<center><h2>📊 CALCULADORA DE CAPACIDAD DE CARGA | ECUACIONES DE TERZAGHI </h2></center>", unsafe_allow_html=True)
-st.markdown("<center><h3>Version gratuita </h3></center>", unsafe_allow_html=True)
+st.markdown("<center><h3>Versión gratuita</h3></center>", unsafe_allow_html=True)
 st.markdown("<center><h5>Made by Geotecniapps.com</h5></center>", unsafe_allow_html=True)
 
 #st.image("anunciate_aqui.gif", use_container_width=True)
 
-st.write("Este cálculo es para **zapatas cuadradas** en condiciones drenadas (φ > 0), sin factores de forma, inclinacion, ni profundidad.")
+st.write("Esta aplicaicón es para calcular **zapatas cuadradas**, **rectangulares** y **circulares** en condiciones drenadas (φ > 0), sin factores de forma, inclinacion, ni profundidad.")
+st.write("Elige el tipo de cimentación y ajusta los parámetros para el cálculo:")
+
+tipo_cimentacion = st.selectbox(
+    "Seleccione el tipo de cimentación:",
+    ["Cuadrada", "Rectangular", "Circular"]
+)
 
 with st.form("input_form"):
     col1, col2 = st.columns(2)
     with col1:
-        #Geometria de la cientacion
-        st.write("**Geometria de la cimentacion**")
-        B = st.number_input("Ancho de zapata **B** (m)", min_value=0.1, value=1.0, step=0.1)
-        L = st.number_input("Largo de la cimentacion **L** (m)", min_value=0.1, value=1.0, step=0.1)
+        st.write("**Geometría de la cimentación**")
+        if tipo_cimentacion == "Circular":
+            B = st.number_input("Diámetro de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
+        else:
+            B = st.number_input("Ancho de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
+            L = st.number_input("Largo de la cimentación **L** (m)", min_value=0.1, value=1.0, step=0.1)
         Df = st.number_input("Profundidad de desplante **Df** (m)", min_value=0.1, value=1.0, step=0.1)
 
         st.divider()
 
-        #Datos del suelo
         st.write("**Datos del suelo**")
         gamma = st.number_input("Peso volumétrico del suelo **γ** (kN/m³)", min_value=10.0, value=18.0, step=0.1)
         c = st.number_input("Cohesión del suelo **c** (kPa)", min_value=0.0, value=0.0, step=1.0)
         phi = st.number_input("Ángulo de fricción interna **φ** (°)", min_value=0.0, max_value=45.0, value=30.0, step=1.0)
 
-        st.info("Ajusta los parámetros y haz clic en 'CALCULAR'.")
-
+        st.info("Ajusta los parámetros y haz clic en CALCULAR.")
         submit = st.form_submit_button("CALCULAR", type="primary")
 
-        st.divider()
-  
     with col2:
-        
         st.image("capcarga1.png")
 
-        #Mostrar la ecuacion de capacidad de carga de terzagui
-        st.latex(r"""
-        q_u = c N_c + q N_q +  \frac{1}{2} \gamma B N_\gamma
-        """)
+        # Cambiar ecuación según tipo de cimentación
+        if tipo_cimentacion == "Cuadrada":
+            st.latex(r"q_u = 1.3cN_c + qN_q + 0.4\gamma B N_\gamma")
+            st.caption("Ecuación para cimentación **cuadrada**.")
+        elif tipo_cimentacion == "Rectangular":
+            st.latex(r"q_u = cN_c + qN_q + \frac{1}{2}\gamma B N_\gamma")
+            st.caption("Ecuación para cimentación **rectangular**.")
+        else:
+            st.latex(r"q_u = 1.3cN_c + qN_q + 0.3\gamma B N_\gamma")
+            st.caption("Ecuación para cimentación **circular**.")
 
-        #Mostrar los factores de capacidad de carga de Terzaghi
+        #Mostrar los factores de capacidad de carga (N) de Terzaghi
         st.latex(r"""
         \begin{align*}
         
@@ -59,13 +66,9 @@ with st.form("input_form"):
         
         \end{align*}
         """)
-        #Agregar fuente bibliografica
-        st.caption("Fuente: Terzaghi, K. (1943). 'Theoretical Soil Mechanics'. Wiley, New York.")
-    
+        st.caption("Fuente: Terzaghi, K. (1943). *Theoretical Soil Mechanics*, Wiley, New York.")
 
-
-
-
+# 🔹 Cálculos (al hacer clic en Calcular)
 if submit:
     # Convertir a radianes
     phi_rad = np.radians(phi)
@@ -128,7 +131,6 @@ if submit:
         48: 650.67,
         49: 831.99,
         50: 1072.80
-
     }
 
     # Interpolación lineal si phi no está en el diccionario
@@ -146,31 +148,34 @@ if submit:
 
     # Cálculo de qu y qadm (FS = 3 por defecto)
     q = gamma * Df
-    qu = c * Nc + q * Nq + 0.4 * gamma * B * Ny  # factor 0.4 para zapata cuadrada
+
+    # 🔹 Factor según tipo de cimentación
+    if tipo_cimentacion == "Cuadrada":
+        factor_formag = 0.4
+    elif tipo_cimentacion == "Rectangular":
+        factor_formag = 0.5
+    else:
+        factor_formag = 0.3
+
+    if tipo_cimentacion == "Rectangular":
+        factor_formac = 0.0
+    else:
+        factor_formac = 1.3
+
+    q = gamma * Df
+    qu = (factor_formac * c * Nc) + (q * Nq) + (factor_formag * gamma * B * Ny)
     FS = 3.0
     qadm = qu / FS
 
-    # Mostrar resultados
     st.subheader("📊 Resultados:")
-
-    # Mostrar valores de N
-    # with st.expander("📘 Valores de coeficientes de Terzaghi"):
-    st.write(f"**Nc** = {Nc:.2f}")
-    st.write(f"**Nq** = {Nq:.2f}")
-    st.write(f"**Ny** = {Ny:.2f}")
-
-    #Mostrar los valors de capacidad de carga
+    st.write(f"**Tipo de cimentación:** {tipo_cimentacion}")
+    st.write(f"**Nc =** {Nc:.2f}")
+    st.write(f"**Nq =** {Nq:.2f}")
+    st.write(f"**Nγ =** {Ny:.2f}")
     st.success(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
     st.info(f"Capacidad de carga admisible (FS=3) **qadm = {qadm:.2f} kPa**")
 
-
-
-
-
-st.warning("⚠️ **Descarga de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotecnico calificado. Siempre consulta a un profesional para el diseño final.")
-
-st.write("Agradecemos a los usuarios su retroalimentación para mejorar esta herramienta. Si tienes sugerencias o encuentras errores, por favor contáctanos a través de nuestras redes sociales o correo electrónico geotecniapps@gmail.com")
-
+st.warning("⚠️ **Descarga de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotécnico calificado.")
 st.link_button("Volver a Geotecniapps", url="https://geotecniapps.com/", type='primary', icon=":material/home:")
     
 
