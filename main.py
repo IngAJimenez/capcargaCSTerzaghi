@@ -14,7 +14,6 @@ tipo_cimentacion = st.selectbox(
     ["Cuadrada", "Rectangular", "Circular"]
 )
 
-
 col1, col2 = st.columns(2)
 with col1:
     st.write("**Geometría de la cimentación**")
@@ -77,7 +76,6 @@ with col2:
 if submit:
     # Convertir a radianes
     phi_rad = np.radians(phi)
-
 
     # Coeficientes de Terzaghi
     Nq = np.exp(2*(3*np.pi/4-phi_rad/2)*np.tan(phi_rad))/(2*np.cos(np.pi/4+phi_rad/2)**2)
@@ -171,6 +169,12 @@ if submit:
     qu = (factor_formac * c * Nc) + (q * Nq) + (factor_formag * gamma * B * Ny)
     qadm = qu / FS
 
+    # POP-UP DE ÉXITO - Esto aparecerá en medio de la pantalla
+    st.success("**¡Cálculo completado! Por favor, desplázate hacia abajo para ver los resultados completos**", icon="✅")
+
+    # Eso muestra los globos
+    st.balloons()
+    
     st.subheader("📊 Resultados:")
     st.write(f"**Tipo de cimentación:** {tipo_cimentacion}")
     st.write(f"**Nc =** {Nc:.2f}")
