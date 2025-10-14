@@ -182,7 +182,9 @@ if submit:
     st.write(f"**Nγ =** {Ny:.2f}")
     st.success(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
     st.info(f"Capacidad de carga admisible (FS=3) **qadm = {qadm:.2f} kPa**")
-    
+
+    st.markdown("**NOTA: El Uso de esta app es para fines orientativos, debe corroborar la información con un especialista en Geotecnia**")
+    st.write("Agradecemos a los usuarios su retroalimentación para mejorar esta herramienta. Si tienes sugerencias o encuentras errores, por favor contáctanos a través de nuestras redes sociales o correo electrónico geotecniapps@gmail.com")
     st.markdown("<center><h5>Made by GeotecniApps.com</h5></center>", unsafe_allow_html=True)
     # Mostrar la ecuacion de capacidad de carga de terzagui con los valores insertados
 
