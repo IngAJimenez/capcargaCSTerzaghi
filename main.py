@@ -170,7 +170,7 @@ if submit:
     qadm = qu / FS
 
     # POP-UP DE ÉXITO - Esto aparecerá en medio de la pantalla
-    st.success("**¡Cálculo completado! Por favor, desplázate hacia abajo para ver los resultados completos**", icon="✅")
+    st.success("¡Cálculo completado!", icon="✅")
 
     # Eso muestra los globos
     st.balloons()
