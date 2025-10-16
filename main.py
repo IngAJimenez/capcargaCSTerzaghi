@@ -3,10 +3,11 @@ import streamlit as st
 import numpy as np
 
 st.set_page_config(page_title="GTN | Qa TERZAGHI", page_icon=":material/sort:", layout="centered")
+
+st.warning("⚠️ **Descargo de responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotécnico calificado. Consulta siempre a un profesional para el diseño final.")
 #st.image("anunciate_aqui.gif", use_container_width=True)
 
-st.warning("⚠️ **Descarga de Responsabilidad:** Esta aplicación es una herramienta educativa y no reemplaza la evaluación de un ingeniero geotécnico calificado.")
-st.write("Esta aplicaicón es para calcular **zapatas cuadradas**, **rectangulares** y **circulares** en condiciones drenadas (φ > 0), sin factores de forma, inclinacion, ni profundidad.")
+st.write("Esta aplicación permite calcular **zapatas cuadradas**, **rectangulares** y **circulares** en condiciones drenadas (φ > 0), sin factores de forma, inclinación ni profundidad.")
 st.write("Elige el tipo de cimentación y ajusta los parámetros para el cálculo:")
 
 tipo_cimentacion = st.selectbox(
@@ -69,7 +70,7 @@ with col2:
 
     st.divider()
 
-    st.info("Ajusta los parámetros y haz clic en CALCULAR.")
+    st.info("Ajusta los parámetros y haz clic en **CALCULAR** para obtener los resultados.")
     submit = st.button("CALCULAR", type="primary")
 
 # 🔹 Cálculos (al hacer clic en Calcular)
@@ -183,8 +184,8 @@ if submit:
     st.success(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
     st.info(f"Capacidad de carga admisible (FS=3) **qadm = {qadm:.2f} kPa**")
 
-    st.markdown("**NOTA: El Uso de esta app es para fines orientativos, debe corroborar la información con un especialista en Geotecnia**")
-    st.write("Agradecemos a los usuarios su retroalimentación para mejorar esta herramienta. Si tienes sugerencias o encuentras errores, por favor contáctanos a través de nuestras redes sociales o correo electrónico geotecniapps@gmail.com")
+    st.markdown("**Nota:** El uso de esta aplicación es únicamente orientativo. Se recomienda corroborar la información con un especialista en geotecnia.")
+    st.write("Agradecemos a los usuarios su retroalimentación para mejorar esta herramienta. Si cuenta con sugerencias o detecta errores, puede contactarnos a través de nuestras redes sociales o al correo electrónico geotecniapps@gmail.com.")
     st.markdown("<center><h5>Made by GeotecniApps.com</h5></center>", unsafe_allow_html=True)
     # Mostrar la ecuacion de capacidad de carga de terzagui con los valores insertados
 
