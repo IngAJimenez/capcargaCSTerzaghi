@@ -4,8 +4,7 @@ import numpy as np
 
 st.set_page_config(page_title="GTN | Qa TERZAGHI", page_icon=":material/sort:", layout="centered")
 
-st.warning("⚠️ **Descargo de responsabilidad:** Esta aplicación es una herramienta educativa y no sustituye la evaluación de un ingeniero geotécnico calificado. Consulta siempre a un profesional para el diseño final.")
-#st.image("anunciate_aqui.gif", use_container_width=True)
+
 
 st.write("Esta aplicación permite calcular **zapatas cuadradas**, **rectangulares** y **circulares** en condiciones drenadas (φ > 0), sin factores de forma, inclinación ni profundidad.")
 st.write("Elige el tipo de cimentación y ajusta los parámetros para el cálculo:")
@@ -184,7 +183,9 @@ if submit:
     st.success(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
     st.info(f"Capacidad de carga admisible (FS=3) **qadm = {qadm:.2f} kPa**")
 
-    st.markdown("**Nota:** El uso de esta aplicación es únicamente orientativo. Se recomienda corroborar la información con un especialista en geotecnia.")
+    #st.markdown("**Nota:** El uso de esta aplicación es únicamente orientativo. Se recomienda corroborar la información con un especialista en geotecnia.")
+    st.markdown("⚠️ **Descarga de responsabilidad:** Esta aplicación es una herramienta educativa y no sustituye la evaluación de un ingeniero geotécnico calificado. Consulta siempre a un profesional para el diseño final.")
+    #st.image("anunciate_aqui.gif", use_container_width=True)
     st.write("Agradecemos a los usuarios su retroalimentación para mejorar esta herramienta. Si tiene sugerencias o detecta errores, puede contactarnos a través de nuestras redes sociales o al correo electrónico geotecniapps@gmail.com.")
     st.markdown("<center><h5>Made by GeotecniApps.com</h5></center>", unsafe_allow_html=True)
     # Mostrar la ecuacion de capacidad de carga de terzagui con los valores insertados
