@@ -4,8 +4,6 @@ import numpy as np
 
 st.set_page_config(page_title="GTN | Qa TERZAGHI", page_icon=":material/sort:", layout="centered")
 
-
-
 st.write("Esta aplicación permite calcular **zapatas cuadradas**, **rectangulares** y **circulares** en condiciones drenadas (φ > 0), sin factores de forma, inclinación ni profundidad.")
 st.write("Elige el tipo de cimentación y ajusta los parámetros para el cálculo:")
 
