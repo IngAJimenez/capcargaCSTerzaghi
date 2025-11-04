@@ -188,3 +188,104 @@ def main():
         st.write("We appreciate user feedback to improve this tool. If you have suggestions or find errors, you can contact us through our social media or email geotecniapps@gmail.com.")
         st.markdown("<center><h5>Made by GeotecniApps.com</h5></center>", unsafe_allow_html=True)
         # Mostrar la ecuacion de capacidad de carga de terzagui con los valores insertados
+
+
+
+
+
+    #titulo y descripción de la app
+    st.set_page_config(page_title="GTN | GEOEXPLO GDL", page_icon=":material/sort:", layout="centered")
+    
+    #st.image("anunciate_aqui.gif", use_container_width=True)
+    
+    # Ingreso de datos del proyecto
+    st.header("📝 Datos del Proyecto")
+    nombre_proyecto = st.text_input("Nombre del proyecto")
+    ubicacion = st.selectbox("Ubicación", ["Guadalajara", "Zapopan"])
+    st.divider()
+    
+    st.write("El número de sondeos está en función del área de desplante de la construcción.")
+    area = st.number_input("Área de construcción (m²)", min_value=1)
+    st.divider()
+    
+    st.write("La profundidad de los sondeos está en función del número de niveles.")
+    niveles = st.number_input("Número de niveles", min_value=1, step=1)
+    st.info("El número de niveles considera solo los niveles superiores al nivel de calle. No considere sótanos en este dato.")
+    nivel_PB = st.number_input("Nivel de planta baja o del nivel inferior del último sótano (en caso de existir), medido desde el nivel del terreno natural (m)", max_value=0)
+    BTN_calc = st.button("CALCULAR", type='primary')
+    
+    # Cálculos simples
+    if BTN_calc:
+                #Determinar la profundidad de sondeos
+           # NumeroDeNiveles = float(input('¿Cual es el NÚMERO DE NIVELES del proyecto? '))
+    
+        if niveles == 1:
+            profundidad = 4
+        elif niveles == 2:
+            profundidad = 5
+        elif niveles == 3:
+            profundidad = 7
+        elif niveles == 4:
+            profundidad = 9
+    
+        elif niveles == 5:
+            profundidad = 9
+        elif niveles == 6:
+            profundidad = 12
+        elif niveles == 7:
+            profundidad = 12
+        elif niveles == 8:
+            profundidad = 14
+        elif niveles == 9:
+            profundidad = 14
+        elif niveles == 10:
+            profundidad = 16
+        elif niveles > 10 :
+            profundidad = ">10"
+        else:
+            profundidad = 'error'   
+    
+        #Numero de sondeos
+        if 0 < area <= 100:
+            num_sondeos = 1
+        elif 100 < area <= 250:
+            num_sondeos = 2
+        elif 250 < area <=1000:
+            num_sondeos = 3
+        elif area > 1000 :
+            num_sondeos = ">4"
+        else:
+            num_sondeos = 'error'
+                    
+        #Tipo de sondeo
+        tipo_sondeo = "SPT"
+        
+        # Mostrar resultados
+        st.header("🔍 Recomendación Técnica")
+        st.write(f"Tipo de sondeo sugerido: {tipo_sondeo}")
+        
+        st.write(f"Número de sondeos: {num_sondeos}")
+        if num_sondeos == ">4":
+            st.success("Para áreas de construcción mayores a 1 000 m², el número de sondeos dependerá de la variabilidad del terreno. Será responsabilidad del especialista geotécnico determinar dicho número y de la Dirección General de Obras Públicas aprobarlo.")
+        
+        st.write(f"Profundidad estimada por sondeo: {profundidad} m")
+        st.info("Esta profundidad se mide desde el nivel de planta baja o desde el nivel inferior del último sótano, en caso de existir.")
+        if profundidad != ">10":
+            st.success(f"La profundidad total del sondeo debe ser de: {profundidad - nivel_PB} m medido desde el nivel de terreno natural.")
+    
+        if profundidad == ">10":
+            st.success("Para proyectos de más de 10 niveles, la profundidad de los sondeos deberá ser tal que el incremento de esfuerzos no supere aproximadamente el 10 % de los esfuerzos efectivos iniciales. Será responsabilidad del especialista geotécnico determinar dichas profundidades, y de la Dirección General de Obras Públicas aprobarlas.")
+    
+        st.divider()
+    
+        st.warning("⚠️ **Nota importante:** Si se encuentra roca antes de alcanzar la profundidad mínima requerida, en construcciones de **diez (10) o más niveles** deberá perforarse al menos 3.00 m dentro de la roca para verificar que el manto sea continuo. Si la construcción tiene **menos de diez (10) niveles**, en lugar de perforar en roca se podrán realizar sondeos adicionales para constatar la continuidad del manto rocoso.")
+        st.balloons()
+    
+        #st.header("💰 Si desea una Cotizacion")
+        #st.write("📩Contácte a proyectos@geotecniaterranova.com")
+        #st.write("✅o por Whatsapp https://wa.link/vai3cy") 
+    
+    st.warning("⚠️ **Descargo de responsabilidad:** Esta aplicación es una herramienta educativa y no sustituye la evaluación de un ingeniero geotécnico calificado. Consulta siempre a un profesional para el diseño final.")
+    st.write("Agradecemos a los usuarios su retroalimentación para mejorar esta herramienta. Si tiene sugerencias o detecta errores, puede contactarnos a través de nuestras redes sociales o al correo electrónico geotecniapps@gmail.com.")
+st.markdown("<center><h5>Made by GeotecniApps.com</h5></center>", unsafe_allow_html=True)
+
