@@ -34,8 +34,8 @@ def main():
 
         st.divider()
 
-        st.write("**Safety factor**")
-        FS = st.number_input("Safety factor **FS**", min_value=1.0, value=3.0, step=0.1)
+        st.write("**Factor of Safety**")
+        FS = st.number_input("Factor of Safety **FS**", min_value=1.0, value=3.0, step=0.1)
 
     with col2:
         st.image("capcarga1.png")
