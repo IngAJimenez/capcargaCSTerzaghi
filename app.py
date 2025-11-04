@@ -17,13 +17,13 @@ def set_language_english():
     """Cambia el idioma en el estado de sesión a Inglés."""
     st.subheader("Hello! This is a Multilingual Application")
     st.markdown("You have selected English 🇺🇸")
-    st.markdown("Puede volver a Español 🇪🇸 dando click en el botón 'Español' de abajo.")
+    st.markdown("Puede volver a Español 🇲🇽 dando click en el botón 'Español' de abajo.")
     st.session_state.language = 'English'
 
 def set_language_spanish():
     """Cambia el idioma en el estado de sesión a Español."""
     st.subheader("¡Hola! Esta es una Aplicación Multilingüe")
-    st.markdown("Ha seleccionado Español 🇪🇸 ")
+    st.markdown("Ha seleccionado Español 🇲🇽 ")
     st.markdown("You can switch to English 🇺🇸 by clicking the 'English' button below.")
     st.session_state.language = 'Spanish'
 
@@ -43,7 +43,7 @@ with col1:
 
 with col2:
     st.button(
-        "Español 🇪🇸",
+        "Español 🇲🇽",
         on_click=set_language_spanish,
         disabled=st.session_state.language == 'Spanish',
         use_container_width=True
