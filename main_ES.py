@@ -18,25 +18,25 @@ def main():
     with col1:
         st.write("**Geometría de la cimentación**")
         if tipo_cimentacion == "Circular":
-            B = st.number_input("Diámetro de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
+            B = st.slider("Diámetro de la cimentación **B** (m)", min_value=0.1, max_value=10.0, value=1.0, step=0.1)
         elif tipo_cimentacion == "Rectangular":
-            B = st.number_input("Ancho de la cimentación **B** (m)", min_value=0.1, value=1.0, step=0.1)
-            L = st.number_input("Largo de la cimentación **L** (m)", min_value=0.1, value=1.0, step=0.1)
+            B = st.slider("Ancho de la cimentación **B** (m)", min_value=0.1, max_value=10.0, value=1.0, step=0.1)
+            L = st.slider("Largo de la cimentación **L** (m)", min_value=0.1, max_value=20.0, value=1.0, step=0.1)
         else:
-            B = st.number_input("Ancho **B** y largo **L** de la cimentación (m)", min_value=0.1, value=1.0, step=0.1)
-        Df = st.number_input("Profundidad de desplante **Df** (m)", min_value=0.1, value=1.0, step=0.1)
+            B = st.slider("Ancho **B** y largo **L** de la cimentación (m)", min_value=0.1, max_value=10.0, value=1.0, step=0.1)
+        Df = st.slider("Profundidad de desplante **Df** (m)", min_value=0.1, max_value=5.0, value=1.0, step=0.1)
 
         st.divider()
 
         st.write("**Datos del suelo**")
-        gamma = st.number_input("Peso volumétrico del suelo **γ** (kN/m³)", min_value=10.0, value=18.0, step=0.1)
-        c = st.number_input("Cohesión del suelo **c** (kPa)", min_value=0.0, value=0.0, step=1.0)
-        phi = st.number_input("Ángulo de fricción interna **φ** (°)", min_value=0.0, max_value=45.0, value=30.0, step=1.0)
+        gamma = st.slider("Peso volumétrico del suelo **γ** (kN/m³)", min_value=10.0, max_value=25.0, value=18.0, step=0.1)
+        c = st.slider("Cohesión del suelo **c** (kPa)", min_value=0.0, max_value=100.0, value=0.0, step=1.0)
+        phi = st.slider("Ángulo de fricción interna **φ** (°)", min_value=0.0, max_value=45.0, value=30.0, step=1.0)
 
         st.divider()
 
         st.write("**Factor de seguridad**")
-        FS = st.number_input("Factor de seguridad **FS**", min_value=1.0, value=3.0, step=0.1)
+        FS = st.slider("Factor de seguridad **FS**", min_value=1.0, max_value=5.0, value=3.0, step=0.1)
 
     with col2:
         st.image("capcarga1.png")
@@ -69,7 +69,7 @@ def main():
 
         st.divider()
 
-        st.info("Ajusta los parámetros y haz clic en **CALCULAR** para obtener los resultados.")
+        st.warning("Ajusta los parámetros y haz clic en **CALCULAR** para obtener los resultados.")
         submit = st.button("CALCULAR", type="primary")
 
     # 🔹 Cálculos (al hacer clic en Calcular)
@@ -180,8 +180,10 @@ def main():
         st.write(f"**Nc =** {Nc:.2f}")
         st.write(f"**Nq =** {Nq:.2f}")
         st.write(f"**Nγ =** {Ny:.2f}")
-        st.success(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
-        st.info(f"Capacidad de carga admisible (FS=3) **qadm = {qadm:.2f} kPa**")
+        st.info(f"Capacidad de carga última **qu = {qu:.2f} kPa**")
+        st.write(f"Capacidad de carga admisible (FS={FS}) **qadm = {qadm:.2f} kPa**")
+        st.success(f"Capacidad de carga TOTAL DEL ELEMENTO **Qu = {(qadm * B * L):.2f} kPa**")
+
 
         #st.markdown("**Nota:** El uso de esta aplicación es únicamente orientativo. Se recomienda corroborar la información con un especialista en geotecnia.")
         st.markdown("⚠️ **Descarga de responsabilidad:** Esta aplicación es una herramienta educativa y no sustituye la evaluación de un ingeniero geotécnico calificado. Consulta siempre a un profesional para el diseño final.")
@@ -189,3 +191,4 @@ def main():
         st.write("Agradecemos a los usuarios su retroalimentación para mejorar esta herramienta. Si tiene sugerencias o detecta errores, puede contactarnos a través de nuestras redes sociales o al correo electrónico geotecniapps@gmail.com.")
         st.markdown("<center><h5>Made by GeotecniApps.com</h5></center>", unsafe_allow_html=True)
         # Mostrar la ecuacion de capacidad de carga de terzagui con los valores insertados
+
